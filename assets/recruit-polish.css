@@ -202,7 +202,7 @@ footer > div { font-size: 12px; }
   .menu-toggle { width: 26px; flex-shrink: 0; }
   .mobile-menu { top: 78px; }
   .mobile-menu a { font-size: 13px; }
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'art' 'actions' 'bottom'; gap: 25px; padding-top: 24px; padding-bottom: 32px; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'actions' 'art' 'bottom'; gap: 20px; padding-top: 24px; padding-bottom: 32px; }
   .hero-intro { font-size: 11px; margin-bottom: 18px; }
   .hero h1 { font-size: clamp(29px, 8.1vw, 37px); line-height: 1.65; letter-spacing: -.015em; }
   .hero-lead { font-size: 14px; line-height: 1.95; margin-top: 20px; }
@@ -349,4 +349,21 @@ footer > div { font-size: 12px; }
   .values-photos { height: 300px; }
   .consultation-sticky a { font-size: 11px; gap: 5px; padding-inline: 5px; }
   .consultation-sticky svg { width: 17px; height: 17px; }
+}
+
+/* Recruitment hero: expose verified job conditions before consultation actions. */
+.hero-facts { margin-top: 16px; padding: 12px 14px; max-width: 100%; background: #fffcf8e8; border: 1px solid var(--rule); border-radius: 7px; font-size: 13px; line-height: 1.65; }
+.hero-facts-label { font-size: 11px; font-weight: 600; margin: 0 0 5px; }
+.hero-pay-list { list-style: none; padding: 0; margin: 0 0 6px; }
+.hero-pay-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; row-gap: 0; }
+.hero-pay-list strong { font-size: 16px; font-weight: 700; }
+.hero-work-summary { display: flex; flex-wrap: wrap; gap: 0 12px; padding-top: 6px; margin: 0; border-top: 1px solid var(--rule); }
+.hero-flex-summary { margin: 2px 0; font-size: 11px; }
+.hero-location { margin: 3px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .hero-facts { margin-top: 12px; padding: 9px 11px; font-size: 12px; }
+  .hero-pay-list strong { font-size: 15px; }
+  .hero-intro { margin-bottom: 12px; }
+  .hero-lead { margin-top: 12px; font-size: 13px; line-height: 1.8; }
+  .hero-actions .consult-button { min-height: 68px; }
 }
