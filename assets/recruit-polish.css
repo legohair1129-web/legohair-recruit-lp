@@ -19,15 +19,30 @@ h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: 'copy art' 'summary art' 'actions art' 'bottom bottom'; gap: 20px 6%; align-items: center; height: auto; min-height: 0; max-height: none; padding-top: 38px; padding-bottom: 42px; }
 .hero-copy { grid-area: copy; width: auto; }
 .hero h1 { font-size: clamp(33px, 3.45vw, 50px); line-height: 1.65; letter-spacing: .01em; }
-.hero-collage { grid-area: art; position: relative; inset: auto; width: 100%; height: clamp(370px, 42vw, 570px); margin: 0; }
+.hero-collage { grid-area: art; position: relative; inset: auto; width: 100%; height: clamp(370px, 42vw, 570px); max-width: 710px; justify-self: center; margin: 0; }
 .hero-main { width: 100%; top: 55px; left: 0; transform: rotate(-2deg); }
 .hero-main img { aspect-ratio: 1.5; }
-.hero-main figcaption { font-size: 10px; right: 6%; bottom: -7px; }
+/* Both lines share one piece of paper, anchored to the photograph. */
+.hero-main figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: max-content;
+  max-width: 55%;
+  right: 2%;
+  bottom: -15px;
+  padding: 11px 18px;
+  background: #fffaf0;
+  text-align: center;
+  transform: rotate(-1deg);
+  text-wrap: balance;
+}
+.hero-message { font: 500 15px/1.45 var(--sans); letter-spacing: .06em; }
+.hero-credit { font: 600 10px/1.45 var(--en); letter-spacing: .08em; color: #675650; }
 .hero-work { top: auto; bottom: 0; left: 3%; width: 31%; transform: rotate(3deg); }
 .hero-work img { aspect-ratio: 1.1; }
 .hero-work figcaption { font-size: 10px; }
-.hero-friends { width: 23%; top: 0; right: 0; }
-.hero-sticker { bottom: 28px; right: 2%; font-size: 13px; }
+.hero-friends { width: min(20%, 110px); top: 0; right: 0; transform: rotate(2deg); }
 .hero-collage:before { inset: 70px 0 30px 8%; width: auto; height: auto; transform: rotate(4deg); }
 .hero-collage:after, .hero-scribble, .hero-vellum, .hero .strokes-bottom { display: none; }
 .hero .strokes-top { top: 33px; right: 30%; transform: rotate(-14deg) scale(.65); }
@@ -164,6 +179,11 @@ h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
 .consultation-sticky { width: min(440px, calc(100% - 24px)); padding: 5px; gap: 6px; border-radius: 10px; box-shadow: 0 3px 16px #45394a1a; }
 .consultation-sticky a { min-height: 46px; font-size: 13px; padding: 9px 8px; border-radius: 6px; }
 footer > div { font-size: 13px; }
+@media (max-width: 1050px) {
+  .hero-main figcaption { gap: 4px; bottom: -8px; padding: 8px 10px; }
+  .hero-message { font-size: 12px; }
+  .hero-credit { font-size: 9px; letter-spacing: .055em; }
+}
 @media (min-width: 721px) and (max-width: 1050px) {
   .header { gap: 18px; }
   .desktop-nav { gap: 18px; }
@@ -197,13 +217,14 @@ footer > div { font-size: 13px; }
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'art' 'summary' 'actions' 'bottom'; gap: 18px; padding-top: 14px; padding-bottom: 32px; }
   .hero h1 { font-size: clamp(27px, 7.7vw, 36px); line-height: 1.65; letter-spacing: -.015em; }
   .hero-collage { width: 100%; height: clamp(216px, 66vw, 340px); max-width: 450px; justify-self: center; order: 0; }
-  .hero-main { width: 100%; top: 27px; left: 0; }
-  .hero-main figcaption { font-size: 9px; }
+  .hero-main { top: 20px; }
+  /* Keep the collage clear of the salary block during entry and rotation. */
+  .hero-collage .photo-enter { animation-name: hero-fade; translate: none !important; }
+  @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
   .hero-collage:before { inset: 45px -10px 14px 12px; }
-  .hero-work { top: auto; bottom: 0; width: 28%; left: 1%; }
-  .hero-work figcaption { font-size: 8px; padding-block: 5px; }
-  .hero-friends { top: -9px; width: 23%; right: -1%; }
-  .hero-sticker { bottom: 7px; right: 0; font-size: 10px; padding: 8px 12px; }
+  .hero-work { width: max(104px, 28%); left: 1%; }
+  .hero-work figcaption { font-size: 9px; padding-block: 5px; }
+  .hero-friends { top: -6px; width: clamp(54px, 18%, 78px); right: 0; }
   .hero .palette-dabs { top: 0; left: 6%; }
   .hero .strokes-top { top: -10px; right: 31%; transform: rotate(-14deg) scale(.65); }
   .hero-actions { order: 0; }
@@ -423,9 +444,7 @@ footer > div { font-size: 13px; }
   .hero h1 { line-height: 1.48; }
   .hero .hero-color.aqua { top: 140px; height: 34%; }
   .hero .hero-color.pink { top: 255px; height: 28%; }
-  .hero-main { top: 20px; }
   .hero-work { bottom: -3px; }
-  .hero-friends { top: 0; }
   .hero .strokes-top { top: 0; }
   .hero-facts-label { margin-bottom: 4px; }
   .hero-pay-list > div { min-height: 30px; }
