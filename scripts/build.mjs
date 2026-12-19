@@ -14,7 +14,14 @@ for(const page of pages){
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`),`${page}: broken #${id}`);
 }
 const home=fs.readFileSync('index.html','utf8');
-for(const value of ['中途アシスタント・第二新卒','＋ケア指名＋店販手当','24.5万〜27万円','＋歩合給＋能力給','完全週休','金剛店','富田林店','meuché','Around Happy','wellness life','https://lin.ee/7dPFevn','1FAIpQLScxNHnbmHnlhdYBWE_F89-pQ6azJjjB5BQvKXiNePSSnvg8BA'])assert.ok(home.includes(value),`Missing recruitment content: ${value}`);
+for(const value of ['中途アシスタント・第二新卒','応募資格','店販手当','年間休日116日','交通費','福利厚生','教育・研修','<h2 id="salons-title">サロン紹介</h2>','完全週休','金剛店','富田林店','meuché','Around Happy','wellness life','https://lin.ee/7dPFevn','1FAIpQLScxNHnbmHnlhdYBWE_F89-pQ6azJjjB5BQvKXiNePSSnvg8BA'])assert.ok(home.includes(value),`Missing recruitment content: ${value}`);
+// The summary must match both role cards, including the commission.
+const compactText = html => html.replace(/<[^>]*>/g, '').replace(/\s+/g, '');
+const summary = compactText(home.match(/<dl class="hero-pay-list">([\s\S]*?)<\/dl>/)?.[1] ?? '');
+const salaries = [...home.matchAll(/<p class="job-pay">(.+?)<\/p>/g)].map(m => compactText(m[1]));
+const jobs = [['アシスタント','23.5万〜25万円'], ['スタイリスト','24.5万〜27万円＋歩合給']];
+assert.equal(summary, jobs.map(pair=>pair.join('')).join(''), 'Check recruitment summary');
+assert.deepEqual(salaries, jobs.map(([,pay])=>'月給'+pay), 'Check detailed monthly pay');
 const ids=[...home.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,new Set(ids).size,'Duplicate DOM IDs');
 assert.equal((home.match(/<section\b/g)||[]).length,10,'Ten distinct sections');
 assert.ok(!home.includes('fbevents.js'),'Preview must not load advertising pixels');

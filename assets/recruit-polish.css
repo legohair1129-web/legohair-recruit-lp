@@ -1,26 +1,24 @@
 /* Final editorial pass: one type scale, consistent job cards and a clear reading order. */
-:root { --edge: clamp(24px, 6vw, 96px); --body-copy: 15px; --caption: 12px; --rule: #d6cec6; }
-body { font-size: var(--body-copy); line-height: 1.95; }
-html { scroll-padding-top: 36px; }
-.section { padding-block: 80px; }
-.section-top { margin-bottom: 32px; }
+:root { --edge: clamp(24px, 6vw, 96px); --body-copy: 16px; --caption: 13px; --rule: #d6cec6; }
+body { font-size: var(--body-copy); line-height: 1.85; }
+html { scroll-padding-top: 12px; }
+.section { padding-block: clamp(56px, 5vw, 78px); }
+.section-top { margin-bottom: 16px; }
 .eyebrow { font-size: 11px; letter-spacing: .12em; }
 .section-top .small, .small { font-size: var(--caption); }
 h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
 .creative-title h2, .people-head h2, .values-copy h2, .entry-content h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.65; letter-spacing: .015em; }
 .career-heading > p, .work-heading > p, .career-growth .growth-head p, .creative-title p,
-.creative-bottom p, .people-head p, .values-copy > p, .salons-heading > p { font-size: var(--body-copy); line-height: 2; }
-.text-link { font-size: 14px; min-height: 44px; line-height: 1.8; }
-.header { gap: 28px; height: 92px; }
+.creative-bottom p, .people-head p, .values-copy > p, .salons-heading > p { font-size: var(--body-copy); line-height: 1.85; }
+.text-link { font-size: 15px; min-height: 44px; line-height: 1.8; }
+.header { gap: 28px; height: 82px; }
 .header-tour { flex-shrink: 0; min-height: 48px; gap: 14px; padding: 10px 16px; }
 .header-tour .header-label, .header-tour .header-label > span { font: 500 12px/1.6 var(--sans); }
 .header-tour .header-arrow { font-size: 20px; }
-.desktop-nav { gap: 28px; font-size: 13px; }
-.hero { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-areas: 'copy art' 'actions art' 'bottom bottom'; gap: 24px 6%; align-items: center; height: auto; min-height: 0; max-height: none; padding-top: 38px; padding-bottom: 42px; }
+.desktop-nav { gap: 28px; font-size: 14px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: 'copy art' 'summary art' 'actions art' 'bottom bottom'; gap: 20px 6%; align-items: center; height: auto; min-height: 0; max-height: none; padding-top: 38px; padding-bottom: 42px; }
 .hero-copy { grid-area: copy; width: auto; }
-.hero-intro { font-size: 12px; margin-bottom: 22px; line-height: 1.8; letter-spacing: .06em; }
 .hero h1 { font-size: clamp(33px, 3.45vw, 50px); line-height: 1.65; letter-spacing: .01em; }
-.hero-lead { font-size: 15px; line-height: 2; margin-top: 22px; max-width: none; }
 .hero-collage { grid-area: art; position: relative; inset: auto; width: 100%; height: clamp(370px, 42vw, 570px); margin: 0; }
 .hero-main { width: 100%; top: 55px; left: 0; transform: rotate(-2deg); }
 .hero-main img { aspect-ratio: 1.5; }
@@ -29,7 +27,7 @@ h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
 .hero-work img { aspect-ratio: 1.1; }
 .hero-work figcaption { font-size: 10px; }
 .hero-friends { width: 23%; top: 0; right: 0; }
-.hero-sticker { bottom: 28px; right: 2%; font-size: 12px; }
+.hero-sticker { bottom: 28px; right: 2%; font-size: 13px; }
 .hero-collage:before { inset: 70px 0 30px 8%; width: auto; height: auto; transform: rotate(4deg); }
 .hero-collage:after, .hero-scribble, .hero-vellum, .hero .strokes-bottom { display: none; }
 .hero .strokes-top { top: 33px; right: 30%; transform: rotate(-14deg) scale(.65); }
@@ -38,84 +36,78 @@ h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
 .hero-color.aqua { top: 15%; height: 60%; }
 .hero-color.pink { top: 45%; height: 35%; }
 .hero-actions { grid-area: actions; position: relative; inset: auto; width: 100%; max-width: none; margin: 0; }
-.hero-actions .consult-reassurance { font-size: 12px; }
+.hero-actions .consult-reassurance { font-size: 13px; }
 .hero-actions a { padding: 10px 12px; }
 .hero-bottom { grid-area: bottom; position: relative; inset: auto; margin-top: 18px; padding-top: 23px; border-top: 1px solid var(--rule); align-items: center; }
 .hero-brand-message { font-size: 17px; }
-.hero-brand-message small { font-size: 12px; line-height: 1.9; }
-.hero-bottom > a { font-size: 13px; gap: 15px; }
-.consult-button, .entry-actions .consult-button { min-height: 66px; border-radius: 7px; font-size: 14px; font-weight: 600; box-shadow: none; }
-.consult-secondary a { font-size: 13px; padding: 10px 0; }
-.consult-fallback { font-size: 12px; }
+.hero-brand-message small { font-size: 13px; line-height: 1.9; }
+.hero-bottom > a { font-size: 14px; gap: 15px; }
+.consult-button, .entry-actions .consult-button { min-height: 66px; border-radius: 7px; font-size: 15px; font-weight: 600; box-shadow: none; }
+.consult-secondary a { font-size: 14px; padding: 10px 0; }
+.consult-fallback { font-size: 13px; }
 .consult-fallback a { padding: 0; }
 .career-grid { gap: 18px; margin-top: 32px; }
 .career-card { background: #fffcf8; box-shadow: none; }
 .career-card h3 { font-size: 18px; }
-.career-card > p:not(.career-label) { font-size: 14px; line-height: 1.95; }
-.career-card > a { font-size: 12px; line-height: 1.8; }
+.career-card > p:not(.career-label) { font-size: 15px; line-height: 1.85; }
+.career-card > a { font-size: 13px; line-height: 1.8; }
 .career-label { font-size: 11px; }
 .work-heading { align-items: flex-start; }
-.work-heading > p { max-width: 32em; }
 .job-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 34px; }
-.job-card { min-width: 0; padding: 30px; background: #fffcf7; border: 1px solid #d9d1c6; border-top: 4px solid #c7b58b; }
-.job-label { font-size: 12px; color: #6c645c; margin-bottom: 10px; }
+.job-card { min-width: 0; display: flex; flex-direction: column; padding: 24px 28px 16px; background: #fffcf7; border: 1px solid #d9d1c6; border-top: 4px solid #c7b58b; }
+.job-label { font-size: 13px; color: #615951; margin-bottom: 2px; }
 .job-card h3 { font-size: 23px; font-weight: 600; line-height: 1.6; }
-.job-pay { margin-top: 20px; line-height: 1.4; }
-.pay-value { display: inline-flex; align-items: baseline; white-space: nowrap; font: 500 clamp(32px, 3.5vw, 48px)/1.3 var(--en); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.job-pay { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+.pay-value { display: inline-flex; align-items: baseline; white-space: nowrap; font: 500 clamp(28px, 2.6vw, 40px)/1.3 var(--en); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .pay-unit { font: 500 18px/1.5 var(--sans); letter-spacing: 0; margin-left: 2px; }
-.pay-range { font: 400 25px/1.4 var(--sans); margin-inline: 8px; }
-.job-addition { font-size: 14px; line-height: 1.8; margin-top: 12px; }
-.job-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--rule); margin-top: 26px; padding-top: 16px; font-size: 13px; line-height: 1.8; min-height: 50px; }
+.pay-range { font: 400 25px/1.4 var(--sans); margin-inline: 4px; }
+.job-addition { font-size: 14px; line-height: 1.8; margin-top: 6px; color: #584f49; }
+.job-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--rule); padding-block: 10px; font-size: 14px; line-height: 1.8; min-height: 50px; }
 .job-link:hover { color: #765d70; }
-.work-note { font-size: 12px; line-height: 1.9; margin-top: 20px; color: #655f58; }
-.work-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-block: 27px; margin-top: 24px; border-block: 1px solid var(--rule); }
+.work-note { font-size: 13px; line-height: 1.9; margin-top: 20px; color: #655f58; }
+.work-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding-block: 20px; margin-top: 24px; border-block: 1px solid var(--rule); }
 .work-facts > div { padding: 0 30px; }
 .work-facts > div + div { border-left: 1px solid var(--rule); }
-.work-facts h3 { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
-.work-facts p { font-size: 13px; margin-top: 8px; }
-.work-facts .fact-value { display: flex; align-items: baseline; gap: 4px; font-size: 20px; line-height: 1.6; margin: 0; }
-.fact-value > span { font: 500 32px/1.4 var(--en); }
-.work-facts .fact-time { font: 500 30px/1.5 var(--en); letter-spacing: -.03em; white-space: nowrap; }
-.work-details > div { grid-template-columns: 170px minmax(0, 1fr); padding-block: 24px; }
-.work-details dt { font-size: 14px; }
+.work-facts h3 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.work-facts p { font-size: 14px; margin-top: 8px; }
+.work-facts .fact-value { font: 600 clamp(23px, 2.35vw, 32px)/1.4 var(--en); font-variant-numeric: tabular-nums; margin: 0; }
+.work-details > div { grid-template-columns: 170px minmax(0, 1fr); padding-block: 18px; }
+.work-details dt { font-size: 15px; font-weight: 700; color: #594a4b; }
 .work-details dd { font-size: 15px; }
-.work-details small { display: block; margin-top: 8px; font-size: 12px; line-height: 1.9; }
 .parent-stylist { background: #efe7eb; margin: 30px 0 0; }
 .parent-stylist h3 { font-size: 28px; line-height: 1.65; }
-.parent-stylist > div > p:not(.eyebrow) { font-size: 14px; line-height: 2; }
+.parent-stylist > div > p:not(.eyebrow) { font-size: 15px; line-height: 1.85; }
 .parent-stylist .parent-option .parent-hours { font-size: 36px; line-height: 1.4; }
-.parent-option .text-link { font-size: 13px; }
+.parent-option .text-link { font-size: 14px; }
 .section-next { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.section-next > p { font-size: 13px; }
+.section-next > p { font-size: 14px; }
 .salons { background: #f1eeea; }
 .salons-heading > p { margin-top: 20px; max-width: 64em; }
-.salons-heading small { display: block; font-size: 12px; line-height: 1.9; margin-top: 8px; }
 .salon-pair { margin: 34px 0 20px; gap: 28px; }
 .salon-pair img { aspect-ratio: 3 / 2; box-shadow: none; }
-.salon-pair strong { font-size: 30px; }
-.salon-pair span { font-size: 12px; line-height: 1.9; }
+.salon-pair strong { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.4; }
 .career-growth .growth-head { display: block; }
 .career-growth .growth-head > div { margin-top: 20px; }
 .curriculum-grid { margin-top: 34px; gap: 24px; }
 .course-heading { padding: 25px 28px; }
-.course-heading > p:last-child { font-size: 14px; }
+.course-heading > p:last-child { font-size: 15px; }
 .curriculum-steps { padding-inline: 28px; }
-.curriculum-steps p { font-size: 14px; }
+.curriculum-steps p { font-size: 15px; }
 .course-message { font: 500 15px/2 var(--sans); margin-inline: 28px; }
-.curriculum-guidance p { font-size: 14px; }
+.curriculum-guidance p { font-size: 15px; }
 .curriculum-guidance h3 { font-size: 17px; }
 .career-roadmap { margin-top: 50px; padding-top: 34px; }
 .roadmap-heading h3 { font-size: 30px; }
-.roadmap-heading > p:last-child { font-size: 14px; }
+.roadmap-heading > p:last-child { font-size: 15px; }
 .roadmap-copy h4 { font-size: 17px; }
-.roadmap-copy p { font-size: 14px; }
+.roadmap-copy p { font-size: 15px; }
 .roadmap-number { font-size: 11px; }
 .career-program { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; border-top: 1px solid var(--rule); padding-top: 30px; margin-top: 38px; }
 .career-program h3 { font-size: 21px; margin-bottom: 12px; }
-.career-program p { font-size: 14px; line-height: 2; }
-.career-program .small { font-size: 12px; margin-top: 12px; }
+.career-program p { font-size: 15px; line-height: 1.85; }
+.career-program .small { font-size: 13px; margin-top: 12px; }
 .career-growth .growth-foot { margin-top: 32px; gap: 24px; }
-.career-growth .growth-foot p { font-size: 14px; margin: 0; }
+.career-growth .growth-foot p { font-size: 15px; margin: 0; }
 .creative-heading { padding-bottom: 32px; }
 .creative-title { margin-top: 26px; }
 .creative-title > p { max-width: 33em; }
@@ -132,20 +124,20 @@ h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
 .creative-full strong, .creative-work strong { font-size: 26px; }
 .creative-full span, .creative-work span, .creative-portrait figcaption { font-size: 11px; }
 .creative-bottom { padding-top: 26px; padding-bottom: 64px; }
-.gallery-controls { font-size: 12px; }
+.gallery-controls { font-size: 13px; }
 .people-spread { padding-top: 38px; gap: 30px; }
 .people-cover, .people-lesson, .people-switch { width: 100%; margin: 0; transform: none; box-shadow: none; padding: 0; background: transparent; }
 .people-cover:before, .people-lesson:before, .photo-stamp, .people-word { display: none; }
 .people-cover img, .people-lesson img, .photo-switch img { aspect-ratio: 3 / 2; box-shadow: none; }
-.people-cover figcaption, .people-lesson figcaption, .people-switch .small { font-size: 12px; padding-inline: 0; }
+.people-cover figcaption, .people-lesson figcaption, .people-switch .small { font-size: 13px; padding-inline: 0; }
 .people-voice { width: 100%; max-width: none; margin: 0; transform: none; box-shadow: none; background: #f1e4e8; }
 .people-voice blockquote { font-size: 22px; line-height: 1.9; }
-.people-voice p, .people-voice p span { font-size: 13px; }
-.people-voice a { display: inline-block; font-size: 12px; line-height: 1.8; padding-block: 8px; }
-.photo-switch span { font-size: 12px; padding: 9px 12px; }
+.people-voice p, .people-voice p span { font-size: 14px; }
+.people-voice a { display: inline-block; font-size: 13px; line-height: 1.8; padding-block: 8px; }
+.photo-switch span { font-size: 13px; padding: 9px 12px; }
 .values-layout { margin-top: 35px; gap: 8%; }
 .values-copy > p { margin-top: 18px; }
-.philosophy dt, .philosophy dd span { font-size: 13px; }
+.philosophy dt, .philosophy dd span { font-size: 14px; }
 .diagnosis { padding-block: 36px; background: #eeeaf0; }
 .diagnosis .section-top { margin-bottom: 20px; }
 .diagnosis .quiz-circle, .diagnosis .quiz-curve { display: none; }
@@ -153,25 +145,25 @@ h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
 .diagnosis-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; list-style: none; cursor: pointer; padding: 18px 0; }
 .diagnosis-disclosure > summary::-webkit-details-marker { display: none; }
 .diagnosis-disclosure summary strong { font-size: 20px; font-weight: 500; }
-.diagnosis-disclosure summary small { display: block; font-size: 13px; line-height: 1.8; margin-top: 6px; }
+.diagnosis-disclosure summary small { display: block; font-size: 14px; line-height: 1.8; margin-top: 6px; }
 .disclosure-icon { flex: none; font-size: 25px; transition: transform .2s; }
 .diagnosis-disclosure[open] .disclosure-icon { transform: rotate(45deg); }
 .diagnosis-disclosure .diagnosis-layout { margin-top: 28px; }
-.diagnosis-intro > p, .quiz-paper p, .quiz-options button { font-size: 14px; }
-.quiz-paper .quiz-note { font-size: 12px; }
+.diagnosis-intro > p, .quiz-paper p, .quiz-options button { font-size: 15px; }
+.quiz-paper .quiz-note { font-size: 13px; }
 .quiz-paper { transform: none; }
-.entry-content > p:not(.eyebrow) { font-size: 15px; line-height: 2; }
-.entry-content > .entry-invitation { font-size: 14px; font-weight: 500; }
+.entry-content > p:not(.eyebrow) { font-size: 15px; line-height: 1.85; }
+.entry-content > .entry-invitation { font-size: 15px; font-weight: 500; }
 .entry-content > .consult-reassurance, .entry-content > .consult-example,
-.entry-content > .consult-fallback { font-size: 12px; }
+.entry-content > .consult-fallback { font-size: 13px; }
 .entry-content > .entry-note { font-size: 12px !important; }
 .entry-content h2 { margin-top: 22px; }
 .entry-content > .consult-reassurance { margin-top: 12px; }
-.entry .text-link { font-size: 14px; }
-.instagram-qr small { font-size: 12px; }
+.entry .text-link { font-size: 15px; }
+.instagram-qr small { font-size: 13px; }
 .consultation-sticky { width: min(440px, calc(100% - 24px)); padding: 5px; gap: 6px; border-radius: 10px; box-shadow: 0 3px 16px #45394a1a; }
-.consultation-sticky a { min-height: 46px; font-size: 12px; padding: 9px 8px; border-radius: 6px; }
-footer > div { font-size: 12px; }
+.consultation-sticky a { min-height: 46px; font-size: 13px; padding: 9px 8px; border-radius: 6px; }
+footer > div { font-size: 13px; }
 @media (min-width: 721px) and (max-width: 1050px) {
   .header { gap: 18px; }
   .desktop-nav { gap: 18px; }
@@ -181,32 +173,30 @@ footer > div { font-size: 12px; }
   .hero-main { top: 65px; }
   .hero-work { width: 36%; }
   .job-card { padding: 25px 22px; }
-  .pay-value { font-size: 34px; }
+  .pay-value { font-size: 28px; }
   .pay-range { margin-inline: 5px; }
   .work-facts > div { padding-inline: 20px; }
   .parent-stylist { grid-template-columns: 1fr; gap: 24px; }
   .parent-option { border: 0; border-top: 1px solid #c9b6c3; padding: 24px 0 0; }
 }
 @media (max-width: 720px) {
-  :root { --edge: 24px; --body-copy: 14px; }
-  .section { padding-block: 56px; }
+  :root { --edge: 24px; --body-copy: 15px; }
+  .section { padding-block: 44px; }
   .section-top { gap: 6px; margin-bottom: 24px; }
   h2, .career-heading h2, .work-heading h2, .career-growth .growth-head h2,
-  .creative-title h2, .people-head h2, .values-copy h2, .entry-content h2 { font-size: clamp(25px, 7vw, 31px); line-height: 1.65; }
-  .header { height: 78px; gap: 12px; padding-inline: 20px; }
+  .creative-title h2, .people-head h2, .values-copy h2, .entry-content h2 { font-size: clamp(24px, 6.75vw, 31px); line-height: 1.65; }
+  .header { height: 70px; gap: 12px; padding-inline: 20px; }
   .brand > span { font-size: 28px; }
   .header-tour { padding: 8px 10px; gap: 9px; min-height: 47px; }
   .header-tour .header-label, .header-tour .header-label > span { font-size: 11px; }
   .header-tour .header-label > span { display: block; }
   .header-tour .header-arrow { font-size: 18px; }
-  .menu-toggle { width: 26px; flex-shrink: 0; }
-  .mobile-menu { top: 78px; }
-  .mobile-menu a { font-size: 13px; }
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'actions' 'art' 'bottom'; gap: 20px; padding-top: 24px; padding-bottom: 32px; }
-  .hero-intro { font-size: 11px; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(29px, 8.1vw, 37px); line-height: 1.65; letter-spacing: -.015em; }
-  .hero-lead { font-size: 14px; line-height: 1.95; margin-top: 20px; }
-  .hero-collage { width: 100%; height: clamp(240px, 75vw, 340px); order: 0; }
+  .menu-toggle { width: 44px; align-items: center; margin-right: -8px; flex-shrink: 0; }
+  .mobile-menu { top: 70px; max-height: calc(100svh - 70px); overflow-y: auto; }
+  .mobile-menu a { font-size: 14px; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'art' 'summary' 'actions' 'bottom'; gap: 18px; padding-top: 14px; padding-bottom: 32px; }
+  .hero h1 { font-size: clamp(27px, 7.7vw, 36px); line-height: 1.65; letter-spacing: -.015em; }
+  .hero-collage { width: 100%; height: clamp(216px, 66vw, 340px); max-width: 450px; justify-self: center; order: 0; }
   .hero-main { width: 100%; top: 27px; left: 0; }
   .hero-main figcaption { font-size: 9px; }
   .hero-collage:before { inset: 45px -10px 14px 12px; }
@@ -217,56 +207,49 @@ footer > div { font-size: 12px; }
   .hero .palette-dabs { top: 0; left: 6%; }
   .hero .strokes-top { top: -10px; right: 31%; transform: rotate(-14deg) scale(.65); }
   .hero-actions { order: 0; }
-  .hero-actions .consult-reassurance { font-size: 12px; line-height: 1.8; }
-  .hero-actions .consult-button, .entry-actions .consult-button { min-height: 86px; font-size: 13px; padding: 12px 6px; }
+  .hero-actions .consult-reassurance { font-size: 13px; line-height: 1.8; }
+  .hero-actions .consult-button, .entry-actions .consult-button { min-height: 60px; font-size: 14px; padding: 12px 6px; }
   .consult-secondary { column-gap: 20px; margin-top: 8px; }
-  .consult-secondary a { font-size: 12px; }
+  .consult-secondary a { font-size: 13px; }
   .hero-bottom { order: 0; margin-top: 0; padding-top: 22px; gap: 12px; }
   .hero-bottom > span.hero-brand-message:first-child { font-size: 16px; }
-  .hero-brand-message small { font-size: 12px; margin-top: 10px; }
-  .hero-bottom > a { font-size: 13px; }
+  .hero-brand-message small { font-size: 13px; margin-top: 10px; }
+  .hero-bottom > a { font-size: 14px; }
   .career-heading { gap: 16px; }
   .career-grid { margin-top: 26px; gap: 14px; }
   .career-card { padding: 20px; }
   .career-card h3 { font-size: 18px; margin-block: 6px 9px; }
-  .career-card > p:not(.career-label) { font-size: 14px; margin-bottom: 12px; }
-  .career-card > a { font-size: 12px; }
-  .work-heading > p { margin-top: 18px; }
-  .job-grid { grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
-  .job-card { padding: 24px; }
+  .career-card > p:not(.career-label) { font-size: 15px; margin-bottom: 12px; }
+  .career-card > a { font-size: 13px; }
+  .job-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+  .job-card { padding: 18px 20px 10px; }
   .job-card h3 { font-size: 22px; }
-  .job-pay { margin-top: 17px; }
-  .pay-value { font-size: 35px; }
+  .pay-value { font-size: 30px; }
   .pay-unit { font-size: 16px; }
   .pay-range { font-size: 22px; margin-inline: 5px; }
-  .job-addition { font-size: 14px; }
-  .job-link { font-size: 13px; margin-top: 22px; }
-  .work-facts { gap: 14px; margin-top: 22px; padding-block: 22px; }
+  .work-facts { margin-top: 18px; padding-block: 18px; text-align: center; }
   .work-facts > div { padding: 0; }
-  .work-facts > div + div { border: 0; }
-  .work-facts .fact-value { font-size: 14px; gap: 1px; }
-  .fact-value > span { font-size: 26px; margin-inline: 2px; }
-  .work-facts .fact-time { font-size: 23px; line-height: 1.65; }
-  .work-facts p { font-size: 12px; }
-  .work-details > div { grid-template-columns: 1fr; gap: 10px; padding-block: 22px; }
-  .work-details dt { font-size: 14px; }
-  .work-details dd { font-size: 14px; }
+  .work-facts > div + div { border-left: 1px solid var(--rule); }
+  .work-facts .fact-value { font-size: clamp(19px, 5.4vw, 24px); }
+  .work-facts p { font-size: 13px; text-wrap: balance; }
+  .work-details > div { grid-template-columns: 1fr; gap: 3px; padding-block: 15px; }
+  .work-details dt { font-size: 15px; font-weight: 700; color: #594a4b; }
+  .work-details dd { font-size: 15px; }
   .parent-stylist { padding: 24px; gap: 24px; margin-top: 20px; }
   .parent-stylist h3 { font-size: 23px; }
-  .parent-option .text-link { font-size: 13px; }
+  .parent-option .text-link { font-size: 14px; }
   .section-next { display: block; margin-top: 24px; }
   .section-next > a { margin-top: 8px; }
   .salon-pair { gap: 28px; margin-top: 28px; }
   .salon-pair img { aspect-ratio: 3 / 2; }
-  .salon-pair span { font-size: 12px; }
   .career-growth .growth-head > div { margin-top: 18px; }
   .curriculum-grid { margin-top: 28px; gap: 20px; }
   .course-heading { padding: 22px; }
   .curriculum-steps { padding-inline: 22px; }
   .curriculum-steps li { padding-block: 19px; gap: 12px; }
-  .curriculum-steps p { font-size: 14px; }
+  .curriculum-steps p { font-size: 15px; }
   .curriculum-steps h4 { font-size: 17px; }
-  .course-message { margin-inline: 22px; font-size: 14px; }
+  .course-message { margin-inline: 22px; font-size: 15px; }
   .curriculum-guidance { padding: 20px; }
   .curriculum-guidance h3 { font-size: 16px; }
   .career-roadmap { grid-template-columns: 1fr; gap: 26px; margin-top: 36px; padding-top: 28px; }
@@ -274,10 +257,10 @@ footer > div { font-size: 12px; }
   .roadmap-list > li { grid-template-columns: 82px minmax(0, 1fr); gap: 16px; padding-bottom: 26px; }
   .roadmap-list > li:not(:last-child)::before { top: 82px; left: 40px; }
   .roadmap-copy h4 { font-size: 16px; }
-  .roadmap-copy p { font-size: 14px; }
+  .roadmap-copy p { font-size: 15px; }
   .career-program { grid-template-columns: 1fr; gap: 15px; margin-top: 28px; padding-top: 26px; }
   .career-program h3 { font-size: 20px; }
-  .career-program .text-link { font-size: 13px; }
+  .career-program .text-link { font-size: 14px; }
   .career-growth .growth-foot { margin-top: 25px; padding-top: 24px; gap: 12px; }
   .career-growth .growth-foot > span { font-size: 17px; }
   .creative-title { margin-top: 22px; }
@@ -287,7 +270,7 @@ footer > div { font-size: 12px; }
   .creative-full figcaption { left: 20px; bottom: 16px; }
   .creative-bottom { padding-top: 24px; padding-bottom: 48px; }
   .creative-bottom h3 { font-size: 19px; }
-  .creative-bottom .button { font-size: 13px; }
+  .creative-bottom .button { font-size: 14px; }
   .people-head p { margin-top: 18px; }
   .people-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; padding-top: 28px; }
   .people-cover { grid-column: 1 / -1; }
@@ -303,27 +286,27 @@ footer > div { font-size: 12px; }
   .values-layout { margin-top: 28px; gap: 26px; }
   .values-photos { height: 340px; }
   .values-copy h2 { margin-bottom: 20px; }
-  .values-copy > p { font-size: 14px; }
+  .values-copy > p { font-size: 15px; }
   .diagnosis { padding-block: 28px; }
   .diagnosis .section-top { margin-bottom: 6px; }
   .diagnosis-disclosure > summary { gap: 18px; }
   .diagnosis-disclosure summary strong { font-size: 19px; }
-  .diagnosis-disclosure summary small { font-size: 12px; }
+  .diagnosis-disclosure summary small { font-size: 13px; }
   .diagnosis-disclosure .diagnosis-layout { margin-top: 22px; }
   .diagnosis-intro h2 { font-size: 28px; }
   .quiz-paper { padding: 25px 20px; }
   .quiz-paper .quiz-question { font-size: 19px; }
-  .quiz-paper .quiz-note { font-size: 12px; }
-  .quiz-options button, .quiz-back, .quiz-retry { font-size: 14px; }
+  .quiz-paper .quiz-note { font-size: 13px; }
+  .quiz-options button, .quiz-back, .quiz-retry { font-size: 15px; }
   .entry-content h2 { font-size: 26px; margin-top: 22px; }
-  .entry-content > p:not(.eyebrow) { font-size: 14px; }
-  .entry-content > .consult-reassurance, .entry-content > .consult-example, .entry-content > .consult-fallback { font-size: 12px; }
-  .entry .text-link { font-size: 13px; }
+  .entry-content > p:not(.eyebrow) { font-size: 15px; }
+  .entry-content > .consult-reassurance, .entry-content > .consult-example, .entry-content > .consult-fallback { font-size: 13px; }
+  .entry .text-link { font-size: 14px; }
   .entry-photos { height: 300px; margin-top: 28px; }
-  .consultation-sticky a { min-height: 46px; font-size: 12px; }
+  .consultation-sticky a { min-height: 46px; font-size: 13px; }
   .consultation-sticky svg { width: 19px; height: 19px; }
   footer { padding-block: 30px; }
-  footer > div { font-size: 12px; }
+  footer > div { font-size: 13px; }
 }
 @media (max-width: 380px) {
   :root { --edge: 20px; }
@@ -332,15 +315,12 @@ footer > div { font-size: 12px; }
   .header-tour { padding-inline: 9px; }
   .header-tour .header-arrow { display: none; }
   .hero h1 { font-size: 29px; }
-  .hero-intro { font-size: 10px; }
-  .hero-collage { height: 240px; }
-  .hero-actions .consult-button, .entry-actions .consult-button { font-size: 12px; }
-  .job-card { padding: 22px 18px; }
-  .pay-value { font-size: 31px; }
+  .hero-collage { height: 68vw; }
+  .hero-actions .consult-button, .entry-actions .consult-button { font-size: 13px; }
+  .job-card { padding: 16px 16px 8px; }
+  .pay-value { font-size: 27px; }
   .pay-unit { font-size: 15px; }
   .pay-range { font-size: 21px; margin-inline: 3px; }
-  .work-facts .fact-time { font-size: 20px; }
-  .work-facts .fact-value { font-size: 13px; }
   .roadmap-list > li { grid-template-columns: 66px minmax(0, 1fr); gap: 14px; }
   .roadmap-list > li:not(:last-child)::before { top: 66px; left: 32px; }
   .roadmap-copy h4 { font-size: 15px; }
@@ -351,19 +331,146 @@ footer > div { font-size: 12px; }
   .consultation-sticky svg { width: 17px; height: 17px; }
 }
 
-/* Recruitment hero: expose verified job conditions before consultation actions. */
-.hero-facts { margin-top: 16px; padding: 12px 14px; max-width: 100%; background: #fffcf8e8; border: 1px solid var(--rule); border-radius: 7px; font-size: 13px; line-height: 1.65; }
-.hero-facts-label { font-size: 11px; font-weight: 600; margin: 0 0 5px; }
-.hero-pay-list { list-style: none; padding: 0; margin: 0 0 6px; }
-.hero-pay-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; row-gap: 0; }
-.hero-pay-list strong { font-size: 16px; font-weight: 700; }
-.hero-work-summary { display: flex; flex-wrap: wrap; gap: 0 12px; padding-top: 6px; margin: 0; border-top: 1px solid var(--rule); }
-.hero-flex-summary { margin: 2px 0; font-size: 11px; }
-.hero-location { margin: 3px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+/* Keep the salary summary and section shortcuts in the first screenful. */
+:root { --ink: #302e33; }
+.hero-intro { display: flex; align-items: center; gap: 12px; color: #504849; font: 600 14px/1.7 var(--sans); margin-bottom: 14px; letter-spacing: .035em; }
+.hero-intro > span { border-left: 1px solid #b39990; padding-left: 12px; font-weight: 500; }
+.hero .mask > span { animation: none; }
+.hero-summary { grid-area: summary; min-width: 0; position: relative; z-index: 5; }
+.hero-facts { padding: 17px 22px; background: #fffdf9e8; border: 1px solid var(--rule); border-radius: 6px; line-height: 1.6; }
+.hero-facts-label { font-size: 13px; font-weight: 600; color: #685653; margin: 0 0 7px; }
+.hero-pay-list > div, .hero-location { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
+.hero-pay-list dt { font-size: 15px; }
+.hero-pay-list dd { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hero-pay-list dd > span { display: inline-block; color: #70445a; font-size: 15px; }
+.hero-work-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 1em; border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 10px; font-size: 15px; }
+.hero-work-summary > span:last-child { margin-left: auto; }
+.hero-location { font-size: 14px; margin-top: 6px; }
+.hero-location a, .work-details a { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: #97847c; }
+.hero-jumps { display: grid; grid-template-columns: 1fr 1fr 1.15fr; margin-top: 8px; }
+.hero-jumps a { display: flex; align-items: center; justify-content: center; min-height: 46px; gap: 10px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #a4958c; }
+.hero-jumps a::after, .other-role summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); flex: none; }
+.hero-jumps a:hover { background: #f1e6e2; }
+.hero-actions .consult-reassurance { font-size: 14px; line-height: 1.8; }
+.hero-actions .consult-secondary a { padding-inline: 0; }
+.hero-actions .consult-fallback a { padding: 0; }
+.hero-actions .consult-button, .entry-actions .consult-button { flex-direction: row; align-items: center; gap: 8px; }
+.hero-actions .consult-label, .entry-actions .consult-label { line-height: 1.45; }
+.consult-line, .sticky-cta .consult-line { background: #147941; }
+.consult-instagram, .sticky-cta.consultation-sticky .consult-instagram { background: linear-gradient(115deg, #864ea0, #a53b70 57%, #a94948); }
+.career .section-top, .section-top, .career-growth .section-top { margin-bottom: 13px; }
+.career-heading, .work-heading { display: block; }
+.career-heading > p, .work-heading > p, .salons-heading > p, .career-growth .growth-head > div { max-width: 46em; margin-top: 12px; }
+.career-card h3, .work-heading > p, .hero-brand-message small, .salons-heading > p, .roadmap-copy h4, .entry-content h2 { text-wrap: balance; }
+.job-card#stylist { border-top-color: #91b7a7; }
+.job-card > h4 { font-size: 14px; margin: 14px 0 3px; color: #634d40; }
+.job-card > h4 + p { font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
+.commission { font-size: 17px; color: #70445a; white-space: nowrap; }
+.job-links { margin-top: auto; }
+.work-note { font-size: 14px; }
+.other-role { border-bottom: 1px solid var(--rule); }
+.other-role summary { display: flex; justify-content: space-between; align-items: center; padding: 18px 4px 18px 0; gap: 14px; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+.other-role summary::-webkit-details-marker { display: none; }
+.other-role[open] summary::after { transform: rotate(225deg); }
+.other-role p { max-width: 44em; font-size: 15px; }
+.other-role .text-link { margin: 10px 0 18px; }
+.salon-pair figure { position: relative; min-width: 0; }
+.salon-pair strong span { font: 600 17px/1.6 var(--sans); margin-left: 5px; white-space: nowrap; }
+.salon-address { display: block; font-size: 15px; line-height: 1.75; margin-top: 6px; }
+.salon-address span { display: inline-block; }
+.salon-pair a { font-size: 14px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #594a4b; border-bottom: 1px solid #a5968d; }
+.salon-pair a::after { content: ""; position: absolute; inset: 0; }
+.salon-pair a:focus-visible::after { outline: 2px solid #6550a1; outline-offset: 4px; }
+.salon-pair figure:hover a { color: #793955; border-color: currentColor; }
+.salon-pair figcaption { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.salon-pair figure { display: flex; flex-direction: column; }
+.salon-pair .salon-address { margin-bottom: auto; }
+.motion-ready .reveal { transition-duration: .32s; translate: 0 8px; }
+.motion-ready .reveal.is-visible { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .reveal { transition: none; }
+}
+@media (max-width: 1050px) {
+  .hero-work-summary { font-size: 13px; gap: 3px 8px; }
+  .hero-facts { padding: 13px 14px; }
+  .hero-pay-list dt, .hero-location { font-size: 13px; }
+  .hero-pay-list dd { font-size: 17px; }
+  .hero-pay-list dd > span { font-size: 13px; }
+  .hero-jumps a { font-size: 13px; gap: 7px; }
+  .hero-intro { font-size: 13px; gap: 9px; }
+  .hero-intro > span { padding-left: 9px; }
+  .hero-actions .consult-button, .entry-actions .consult-button { font-size: 13px; padding: 8px 5px; gap: 5px; }
+  .consult-secondary a { font-size: 13px; }
+  .hero-actions .consult-secondary { column-gap: 14px; }
+  .commission { font-size: 15px; }
+  .salon-pair { gap: 26px 18px; }
+  .salon-pair strong span { font-size: 15px; }
+  .salon-address { font-size: 14px; }
+}
+@media (min-width: 721px) and (max-width: 920px) {
+  .desktop-nav { gap: 15px; font-size: 13px; }
+  .desktop-nav a:last-child { display: none; }
+  .header { gap: 14px; }
+  .header-tour { padding: 8px 10px; gap: 6px; }
+  .hero h1 { font-size: 3.98vw; }
+  .hero-pay-list dd { font-size: 16px; }
+  .hero-facts { padding-inline: 10px; }
+  .hero-work-summary { font-size: 12px; }
+  .salon-pair strong span { display: block; margin: 3px 0 0; }
+}
 @media (max-width: 720px) {
-  .hero-facts { margin-top: 12px; padding: 9px 11px; font-size: 12px; }
-  .hero-pay-list strong { font-size: 15px; }
-  .hero-intro { margin-bottom: 12px; }
-  .hero-lead { margin-top: 12px; font-size: 13px; line-height: 1.8; }
-  .hero-actions .consult-button { min-height: 68px; }
+  .hero-intro { margin-bottom: 8px; }
+  .hero h1 { line-height: 1.48; }
+  .hero .hero-color.aqua { top: 140px; height: 34%; }
+  .hero .hero-color.pink { top: 255px; height: 28%; }
+  .hero-main { top: 20px; }
+  .hero-work { bottom: -3px; }
+  .hero-friends { top: 0; }
+  .hero .strokes-top { top: 0; }
+  .hero-facts-label { margin-bottom: 4px; }
+  .hero-pay-list > div { min-height: 30px; }
+  .hero-work-summary { margin-top: 7px; padding-top: 8px; }
+  .hero-location { margin-top: 5px; }
+  .hero-jumps { margin-top: 3px; }
+  .hero-actions .consult-reassurance { font-size: 14px; line-height: 1.65; }
+  .hero-actions .consult-secondary { justify-content: space-between; }
+  .consult-secondary a { gap: 6px; }
+  .hero-actions .consult-fallback { margin-top: 9px; }
+  .consultation-sticky a { font-size: 13px; gap: 6px; min-height: 44px; padding: 9px 5px; }
+  .work-heading > p { text-wrap: pretty; }
+  .work-facts p { margin-inline: 2px; }
+  .salon-pair { margin: 22px 0 30px; gap: 32px; }
+  .salon-pair strong span { font-size: 17px; }
+  .salons-heading br, .growth-head br { display: none; }
+  .parent-stylist .parent-option .parent-hours { font-size: 30px; }
+  .curriculum-steps h4 strong { font-size: 29px; }
+  .curriculum-guidance .small, .people-voice a { font-size: 13px; }
+  .entry-content > .entry-note { font-size: 13px !important; }
+  .entry-content > p:not(.eyebrow) { margin-top: 16px; }
+  .consultation-sticky { bottom: max(8px, env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100% - 16px)); }
+}
+@media (max-width: 380px) {
+  .hero-facts { padding: 11px; }
+  .hero-pay-list dd { font-size: 16px; }
+  .hero-work-summary { gap: 2px 7px; font-size: 12px; }
+  .hero-location { font-size: 12px; }
+  .hero-jumps a { gap: 6px; font-size: 12px; }
+  .hero-actions .consult-button, .entry-actions .consult-button { font-size: 12px; }
+  .consult-secondary a { font-size: 12px; }
+  .career-card { padding: 18px; }
+  .curriculum-steps { padding-inline: 16px; }
+  .curriculum-steps li { gap: 8px; }
+  .course-heading h3 { font-size: 20px; }
+  .job-link { font-size: 13px; gap: 8px; }
+  .consultation-sticky a { font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .hero-pay-list dt, .hero-pay-list dd > span { font-size: 12px; }
+  .hero-pay-list dd { font-size: 15px; }
+  .hero-work-summary { justify-content: space-between; }
+  .hero-work-summary > span:last-child { margin-left: 0; }
+  .hero-actions .consult-button svg, .entry-actions .consult-button svg { display: none; }
+  .work-facts .fact-value { font-size: 17px; }
+  .work-facts p { font-size: 12px; }
+  .parent-stylist .parent-option .parent-hours { font-size: 27px; }
 }
