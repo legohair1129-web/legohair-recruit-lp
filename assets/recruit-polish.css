@@ -376,8 +376,8 @@ footer > div { font-size: 13px; }
 .other-role .text-link { margin: 10px 0 18px; }
 .salon-pair figure { position: relative; min-width: 0; }
 .salon-pair strong span { font: 600 17px/1.6 var(--sans); margin-left: 5px; white-space: nowrap; }
-.salon-address { display: block; font-size: 15px; line-height: 1.75; margin-top: 6px; }
-.salon-address span { display: inline-block; }
+.salon-pair .salon-address { display: block; font-size: 15px; line-height: 1.75; margin-top: 6px; }
+.salon-pair .salon-address span { display: inline-block; font-size: inherit; }
 .salon-pair a { font-size: 14px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #594a4b; border-bottom: 1px solid #a5968d; }
 .salon-pair a::after { content: ""; position: absolute; inset: 0; }
 .salon-pair a:focus-visible::after { outline: 2px solid #6550a1; outline-offset: 4px; }
@@ -405,7 +405,7 @@ footer > div { font-size: 13px; }
   .commission { font-size: 15px; }
   .salon-pair { gap: 26px 18px; }
   .salon-pair strong span { font-size: 15px; }
-  .salon-address { font-size: 14px; }
+  .salon-pair .salon-address { font-size: 14px; }
 }
 @media (min-width: 721px) and (max-width: 920px) {
   .desktop-nav { gap: 15px; font-size: 13px; }
